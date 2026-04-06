@@ -1,0 +1,296 @@
+{% extends "base.html" %}
+
+{% block title %}Island Tours - Discover Paradise{% endblock %}
+
+{% block extra_head %}
+<style>
+    .hero-gallery {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr;
+        grid-template-rows: 1fr 1fr;
+        gap: 4px;
+        height: 70vh;
+        min-height: 500px;
+        max-height: 700px;
+    }
+    .hero-gallery .hero-main { grid-row: 1 / 3; }
+    @media (max-width: 768px) {
+        .hero-gallery {
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 2fr 1fr 1fr;
+            height: 80vh;
+        }
+        .hero-gallery .hero-main { grid-column: 1 / 3; }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Gallery Section -->
+<section class="relative">
+    <div class="hero-gallery">
+        <div class="hero-main relative overflow-hidden">
+            <img src="{{ url_for('static', filename='images/hero-bay.jpg') }}"
+                 alt="Stunning turquoise bay"
+                 class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-8 md:p-12">
+                <h1 class="text-4xl md:text-6xl font-extrabold text-white mb-4 leading-tight">
+                    Discover <span class="text-emerald-300">Paradise</span>
+                </h1>
+                <p class="text-lg md:text-xl text-emerald-100 mb-6 max-w-lg leading-relaxed">
+                    Unforgettable island experiences in crystal-clear waters. Snorkel, swim, and explore with us.
+                </p>
+                <a href="{{ url_for('public.tours') }}"
+                   class="inline-block bg-emerald-500 hover:bg-emerald-400 text-white font-bold text-lg px-8 py-3.5 rounded-full shadow-xl hover:shadow-2xl transform hover:-translate-y-0.5 transition-all duration-200">
+                    Explore Tours
+                </a>
+            </div>
+        </div>
+        <div class="relative overflow-hidden">
+            <img src="{{ url_for('static', filename='images/hero-beach.jpg') }}"
+                 alt="Secluded beach paradise"
+                 class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+        </div>
+        <div class="relative overflow-hidden">
+            <img src="{{ url_for('static', filename='images/hero-rainbow.jpg') }}"
+                 alt="Double rainbow over island"
+                 class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+        </div>
+        <div class="relative overflow-hidden">
+            <img src="{{ url_for('static', filename='images/hero-cove.jpg') }}"
+                 alt="Hidden cove with clear water"
+                 class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+        </div>
+        <div class="relative overflow-hidden hidden md:block">
+            <img src="{{ url_for('static', filename='images/hero-pristine.jpg') }}"
+                 alt="Pristine beach"
+                 class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+        </div>
+    </div>
+</section>
+
+<!-- Featured Tours Section -->
+<section class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Featured Tours</h2>
+        <p class="text-lg text-gray-500 max-w-2xl mx-auto">Hand-picked experiences for the adventurous traveler</p>
+    </div>
+
+    {% if tours %}
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {% for tour in tours[:3] %}
+        <div class="bg-white rounded-2xl shadow-md hover:shadow-xl transition-shadow duration-300 overflow-hidden group">
+            <div class="relative h-56 overflow-hidden">
+                <img src="{{ url_for('static', filename='images/' + tour.hero_image) }}"
+                     alt="{{ tour.title }}"
+                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                <div class="absolute top-4 left-4">
+                    <span class="bg-emerald-500 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">
+                        {{ tour.category }}
+                    </span>
+                </div>
+            </div>
+            <div class="p-6">
+                <h3 class="text-xl font-bold text-gray-800 mb-2 group-hover:text-ocean-600 transition-colors">
+                    {{ tour.title }}
+                </h3>
+                <div class="flex items-center justify-between text-sm text-gray-500 mb-4">
+                    <span class="flex items-center gap-1">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        {{ tour.duration }}
+                    </span>
+                    <span class="text-2xl font-bold text-ocean-600">${{ "%.2f"|format(tour.price) }}</span>
+                </div>
+                <a href="{{ url_for('public.tour_detail', slug=tour.slug) }}"
+                   class="block text-center bg-ocean-700 hover:bg-ocean-600 text-white font-semibold py-2.5 rounded-xl transition-colors">
+                    View Details
+                </a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="text-center mt-12">
+        <a href="{{ url_for('public.tours') }}"
+           class="inline-block border-2 border-ocean-600 text-ocean-600 hover:bg-ocean-600 hover:text-white font-semibold px-8 py-3 rounded-full transition-colors">
+            View All Tours
+        </a>
+    </div>
+    {% endif %}
+</section>
+
+<!-- About Us Section -->
+<section class="bg-white py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div>
+                <span class="text-emerald-600 font-semibold text-sm uppercase tracking-widest">About Us</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mt-3 mb-6">Your Island Adventure Starts Here</h2>
+                <p class="text-gray-600 leading-relaxed mb-4">
+                    We are a locally owned and operated tour company with deep roots in our island community. For over a decade, we've been sharing the hidden gems of our waters with visitors from around the world.
+                </p>
+                <p class="text-gray-600 leading-relaxed mb-6">
+                    Our small, passionate team of certified guides knows every reef, every cove, and every secret spot. We pride ourselves on small group experiences that create genuine connections with the marine world. Safety, sustainability, and unforgettable moments are at the heart of everything we do.
+                </p>
+                <div class="grid grid-cols-3 gap-6">
+                    <div class="text-center">
+                        <p class="text-3xl font-bold text-ocean-600">10+</p>
+                        <p class="text-sm text-gray-500 mt-1">Years Experience</p>
+                    </div>
+                    <div class="text-center">
+                        <p class="text-3xl font-bold text-ocean-600">5K+</p>
+                        <p class="text-sm text-gray-500 mt-1">Happy Guests</p>
+                    </div>
+                    <div class="text-center">
+                        <p class="text-3xl font-bold text-ocean-600">6</p>
+                        <p class="text-sm text-gray-500 mt-1">Unique Tours</p>
+                    </div>
+                </div>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+                <img src="{{ url_for('static', filename='images/boat-tour.jpg') }}"
+                     alt="Our tour boat"
+                     class="rounded-2xl shadow-lg w-full h-48 object-cover">
+                <img src="{{ url_for('static', filename='images/marine-life.jpg') }}"
+                     alt="Marine life encounter"
+                     class="rounded-2xl shadow-lg w-full h-48 object-cover mt-8">
+                <img src="{{ url_for('static', filename='images/sunset-swim.jpg') }}"
+                     alt="Sunset swimming experience"
+                     class="rounded-2xl shadow-lg w-full h-48 object-cover">
+                <img src="{{ url_for('static', filename='images/sandbar-snorkel.jpg') }}"
+                     alt="Sandbar snorkeling"
+                     class="rounded-2xl shadow-lg w-full h-48 object-cover mt-8">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- About the Island Section -->
+<section class="py-20 bg-sand-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+            <span class="text-emerald-600 font-semibold text-sm uppercase tracking-widest">The Destination</span>
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mt-3 mb-4">A Tropical Paradise Awaits</h2>
+            <p class="text-lg text-gray-500 max-w-2xl mx-auto">
+                Surrounded by the clearest turquoise waters you've ever seen, our island is a haven for marine life and natural beauty.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+            <div class="relative group rounded-2xl overflow-hidden h-72">
+                <img src="{{ url_for('static', filename='images/island-turquoise.jpg') }}"
+                     alt="Crystal turquoise waters"
+                     class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                <div class="absolute bottom-4 left-4 right-4">
+                    <h3 class="text-white font-bold text-lg">Crystal Waters</h3>
+                    <p class="text-emerald-200 text-sm">Visibility up to 100 feet</p>
+                </div>
+            </div>
+            <div class="relative group rounded-2xl overflow-hidden h-72">
+                <img src="{{ url_for('static', filename='images/island-beach.jpg') }}"
+                     alt="White sand beaches"
+                     class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                <div class="absolute bottom-4 left-4 right-4">
+                    <h3 class="text-white font-bold text-lg">Pristine Beaches</h3>
+                    <p class="text-emerald-200 text-sm">White sand, warm sun</p>
+                </div>
+            </div>
+            <div class="relative group rounded-2xl overflow-hidden h-72">
+                <img src="{{ url_for('static', filename='images/island-mangrove.jpg') }}"
+                     alt="Lush mangrove channels"
+                     class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                <div class="absolute bottom-4 left-4 right-4">
+                    <h3 class="text-white font-bold text-lg">Mangrove Channels</h3>
+                    <p class="text-emerald-200 text-sm">A living ecosystem</p>
+                </div>
+            </div>
+            <div class="relative group rounded-2xl overflow-hidden h-72">
+                <img src="{{ url_for('static', filename='images/island-palm-beach.jpg') }}"
+                     alt="Palm-lined shores"
+                     class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                <div class="absolute bottom-4 left-4 right-4">
+                    <h3 class="text-white font-bold text-lg">Island Life</h3>
+                    <p class="text-emerald-200 text-sm">Paradise found</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-8 md:p-10 max-w-4xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Why Visit Our Island?</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-emerald-500 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                            </svg>
+                            <span class="text-gray-600">Year-round tropical weather with warm waters perfect for swimming and snorkeling</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-emerald-500 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                            </svg>
+                            <span class="text-gray-600">Home to nurse sharks, stingrays, and hundreds of tropical fish species</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-emerald-500 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                            </svg>
+                            <span class="text-gray-600">Secluded beaches and hidden coves accessible only by boat</span>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Visitor Info</h3>
+                    <ul class="space-y-3 text-gray-600">
+                        <li class="flex items-center gap-3">
+                            <svg class="w-5 h-5 text-ocean-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/>
+                            </svg>
+                            <span><strong>Climate:</strong> 75-85°F year-round</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <svg class="w-5 h-5 text-ocean-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+                            </svg>
+                            <span><strong>Water Temp:</strong> 78-84°F</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <svg class="w-5 h-5 text-ocean-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            <span><strong>Best Time:</strong> November - July</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <svg class="w-5 h-5 text-ocean-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            </svg>
+                            <span><strong>Getting Here:</strong> 20 min boat from mainland</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="bg-ocean-700 py-16">
+    <div class="max-w-4xl mx-auto text-center px-4">
+        <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Ready for an Unforgettable Adventure?</h2>
+        <p class="text-emerald-200 text-lg mb-8 max-w-2xl mx-auto">Book your tour today and create memories that last a lifetime. Small groups, expert guides, incredible experiences.</p>
+        <a href="{{ url_for('public.tours') }}"
+           class="inline-block bg-emerald-500 hover:bg-emerald-400 text-white font-bold text-lg px-10 py-4 rounded-full shadow-xl hover:shadow-2xl transform hover:-translate-y-0.5 transition-all duration-200">
+            Browse All Tours
+        </a>
+    </div>
+</section>
+{% endblock %}

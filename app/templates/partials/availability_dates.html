@@ -1,0 +1,22 @@
+{% if context == 'public' %}
+    {% for a in availability %}
+    <option value="{{ a.date }}">{{ a.date.strftime('%b %d, %Y') }} ({{ a.spots_remaining }} spots)</option>
+    {% endfor %}
+{% else %}
+    {% for a in availability %}
+    <tr class="border-b border-gray-200 hover:bg-gray-50">
+        <td class="px-4 py-3 text-sm text-gray-700">{{ a.date.strftime('%b %d, %Y') }}</td>
+        <td class="px-4 py-3 text-sm text-gray-700">{{ a.capacity }}</td>
+        <td class="px-4 py-3 text-sm text-gray-700">{{ a.spots_remaining }}</td>
+        <td class="px-4 py-3 text-sm">
+            <button hx-delete="{{ url_for('admin.availability_delete', id=a.id) }}"
+                    hx-target="closest tr"
+                    hx-swap="outerHTML"
+                    hx-confirm="Delete this date?"
+                    class="text-red-600 hover:text-red-800 font-medium text-sm transition-colors">
+                Delete
+            </button>
+        </td>
+    </tr>
+    {% endfor %}
+{% endif %}

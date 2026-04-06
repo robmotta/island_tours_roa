@@ -1,0 +1,176 @@
+{% extends "base.html" %}
+
+{% block title %}{{ tour.title }} - Island Tours{% endblock %}
+
+{% block content %}
+<!-- Hero Image -->
+<div class="relative h-72 md:h-96 overflow-hidden">
+    <img src="{{ url_for('static', filename='images/' + tour.hero_image) }}"
+         alt="{{ tour.title }}"
+         class="w-full h-full object-cover">
+    <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent"></div>
+    <div class="absolute bottom-0 left-0 right-0 p-6 md:p-10 max-w-7xl mx-auto">
+        <span class="inline-block bg-emerald-500 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide mb-3">
+            {{ tour.category }}
+        </span>
+        <h1 class="text-3xl md:text-5xl font-extrabold text-white">{{ tour.title }}</h1>
+    </div>
+</div>
+
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+
+        <!-- Left Column: Details -->
+        <div class="lg:col-span-2 space-y-8">
+
+            <!-- Price & Duration Bar -->
+            <div class="flex flex-wrap gap-6 bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+                <div class="flex items-center gap-2">
+                    <svg class="w-6 h-6 text-ocean-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                    <div>
+                        <p class="text-xs text-gray-400 uppercase tracking-wide font-semibold">Price</p>
+                        <p class="text-2xl font-bold text-ocean-600">${{ "%.2f"|format(tour.price) }}</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <svg class="w-6 h-6 text-ocean-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                    <div>
+                        <p class="text-xs text-gray-400 uppercase tracking-wide font-semibold">Duration</p>
+                        <p class="text-lg font-bold text-gray-800">{{ tour.duration }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Description -->
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+                <h2 class="text-xl font-bold text-gray-800 mb-4">About This Tour</h2>
+                <div class="prose prose-gray max-w-none text-gray-600 leading-relaxed">
+                    {{ tour.description|safe }}
+                </div>
+            </div>
+
+            <!-- Included / Excluded -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- What's Included -->
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+                    <h3 class="text-lg font-bold text-gray-800 mb-4 flex items-center gap-2">
+                        <svg class="w-5 h-5 text-emerald-500" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                        </svg>
+                        What's Included
+                    </h3>
+                    <ul class="space-y-2">
+                        {% for item in tour.included_list %}
+                        <li class="flex items-start gap-2 text-sm text-gray-600">
+                            <svg class="w-4 h-4 text-emerald-400 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            {{ item }}
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+
+                <!-- What's Excluded -->
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+                    <h3 class="text-lg font-bold text-gray-800 mb-4 flex items-center gap-2">
+                        <svg class="w-5 h-5 text-red-400" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/>
+                        </svg>
+                        What's Excluded
+                    </h3>
+                    <ul class="space-y-2">
+                        {% for item in tour.excluded_list %}
+                        <li class="flex items-start gap-2 text-sm text-gray-600">
+                            <svg class="w-4 h-4 text-red-300 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                            </svg>
+                            {{ item }}
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column: Booking Form -->
+        <div class="lg:col-span-1">
+            <div id="booking-section" class="bg-white rounded-2xl shadow-md border border-gray-100 p-6 sticky top-24">
+                <h2 class="text-xl font-bold text-gray-800 mb-6">Book This Tour</h2>
+
+                <form hx-post="{{ url_for('public.book_tour', slug=tour.slug) }}"
+                      hx-target="#booking-result"
+                      hx-indicator="#booking-spinner"
+                      class="space-y-4">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                    <!-- Date Select -->
+                    <div>
+                        <label for="booking_date" class="block text-sm font-semibold text-gray-700 mb-1.5">Select Date</label>
+                        <select name="booking_date" id="booking_date" required
+                                hx-get="/api/tours/{{ tour.id }}/spots"
+                                hx-target="#spots-info"
+                                hx-indicator="#spots-spinner"
+                                hx-params="none"
+                                hx-vals="js:{date: document.getElementById('booking_date').value}"
+                                class="w-full rounded-xl border-gray-300 bg-gray-50 px-4 py-2.5 text-sm focus:border-ocean-500 focus:ring-ocean-500">
+                            <option value="">Choose a date...</option>
+                            {% for d in available_dates %}
+                            <option value="{{ d.date.isoformat() }}">{{ d.date.strftime('%B %d, %Y') }} ({{ d.spots_remaining }} spots left)</option>
+                            {% endfor %}
+                        </select>
+                        <div id="spots-info" class="mt-2"></div>
+                        <span id="spots-spinner" class="htmx-indicator text-xs text-gray-400">Checking availability...</span>
+                    </div>
+
+                    <!-- Guest Count -->
+                    <div>
+                        <label for="guest_count" class="block text-sm font-semibold text-gray-700 mb-1.5">Number of Guests</label>
+                        <input type="number" name="guest_count" id="guest_count" min="1" max="20" value="1" required
+                               class="w-full rounded-xl border-gray-300 bg-gray-50 px-4 py-2.5 text-sm focus:border-ocean-500 focus:ring-ocean-500">
+                    </div>
+
+                    <!-- Name -->
+                    <div>
+                        <label for="customer_name" class="block text-sm font-semibold text-gray-700 mb-1.5">Full Name</label>
+                        <input type="text" name="customer_name" id="customer_name" required placeholder="John Doe"
+                               class="w-full rounded-xl border-gray-300 bg-gray-50 px-4 py-2.5 text-sm focus:border-ocean-500 focus:ring-ocean-500">
+                    </div>
+
+                    <!-- Email -->
+                    <div>
+                        <label for="email" class="block text-sm font-semibold text-gray-700 mb-1.5">Email</label>
+                        <input type="email" name="email" id="email" required placeholder="john@example.com"
+                               class="w-full rounded-xl border-gray-300 bg-gray-50 px-4 py-2.5 text-sm focus:border-ocean-500 focus:ring-ocean-500">
+                    </div>
+
+                    <!-- Phone -->
+                    <div>
+                        <label for="phone" class="block text-sm font-semibold text-gray-700 mb-1.5">Phone Number</label>
+                        <input type="tel" name="phone" id="phone" required placeholder="+1 (555) 123-4567"
+                               class="w-full rounded-xl border-gray-300 bg-gray-50 px-4 py-2.5 text-sm focus:border-ocean-500 focus:ring-ocean-500">
+                    </div>
+
+                    <!-- Submit -->
+                    <button type="submit"
+                            class="w-full bg-emerald-500 hover:bg-emerald-400 text-white font-bold py-3 rounded-xl shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-center gap-2">
+                        <span>Book Now</span>
+                        <svg id="booking-spinner" class="htmx-indicator animate-spin h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+                        </svg>
+                    </button>
+                </form>
+
+                <!-- Booking Result -->
+                <div id="booking-result" class="mt-4"></div>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

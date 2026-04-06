@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Explore Our Tours - Island Tours{% endblock %}
+
+{% block content %}
+<section class="py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+
+    <!-- Page Header -->
+    <div class="text-center mb-10">
+        <h1 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4">Explore Our Tours</h1>
+        <p class="text-lg text-gray-500 max-w-2xl mx-auto">Find the perfect island adventure for you</p>
+    </div>
+
+    <!-- Filter Bar -->
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-4 sm:p-6 mb-10">
+        <div class="flex flex-col sm:flex-row gap-4 items-end">
+            <!-- Category Filter -->
+            <div class="flex-1 w-full">
+                <label for="category" class="block text-sm font-semibold text-gray-700 mb-1.5">Category</label>
+                <select name="category" id="category"
+                        hx-get="{{ url_for('api.filter_tours') }}"
+                        hx-target="#tour-grid"
+                        hx-include="[name='category'],[name='sort']"
+                        hx-indicator="#loading-indicator"
+                        class="w-full rounded-xl border-gray-300 bg-gray-50 px-4 py-2.5 text-sm focus:border-ocean-500 focus:ring-ocean-500 transition-colors">
+                    <option value="">All Categories</option>
+                    {% for cat in categories %}
+                    <option value="{{ cat }}">{{ cat }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <!-- Sort -->
+            <div class="flex-1 w-full">
+                <label for="sort" class="block text-sm font-semibold text-gray-700 mb-1.5">Sort By</label>
+                <select name="sort" id="sort"
+                        hx-get="{{ url_for('api.filter_tours') }}"
+                        hx-target="#tour-grid"
+                        hx-include="[name='category'],[name='sort']"
+                        hx-indicator="#loading-indicator"
+                        class="w-full rounded-xl border-gray-300 bg-gray-50 px-4 py-2.5 text-sm focus:border-ocean-500 focus:ring-ocean-500 transition-colors">
+                    <option value="title">Title</option>
+                    <option value="price_low">Price: Low to High</option>
+                    <option value="price_high">Price: High to Low</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Indicator -->
+    <div id="loading-indicator" class="htmx-indicator flex justify-center py-8">
+        <svg class="animate-spin h-8 w-8 text-ocean-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+        </svg>
+    </div>
+
+    <!-- Tour Grid -->
+    <div id="tour-grid">
+        {% include 'partials/tour_cards.html' %}
+    </div>
+
+</section>
+{% endblock %}

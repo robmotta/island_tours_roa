@@ -1,0 +1,9 @@
+{% if bookings %}
+    {% for booking in bookings %}
+        {% include 'partials/admin_booking_row.html' %}
+    {% endfor %}
+{% else %}
+<tr>
+    <td colspan="7" class="px-4 py-8 text-center text-gray-500">No bookings found.</td>
+</tr>
+{% endif %}

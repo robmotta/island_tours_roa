@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.env
+instance/
+*.db
+app/static/css/styles.css
+.DS_Store
+Thumbs.db
+cookies.txt
+.claude/

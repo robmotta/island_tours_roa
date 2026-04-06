@@ -1,0 +1,107 @@
+{% extends "admin/base.html" %}
+
+{% block admin_content %}
+<div class="mb-6">
+  <h1 class="text-2xl font-bold text-gray-800">Booking Details</h1>
+</div>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <div class="mb-4 p-3 rounded text-sm
+        {% if category == 'error' %}bg-red-100 text-red-700{% else %}bg-green-100 text-green-700{% endif %}">
+        {{ message }}
+      </div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+  <!-- Customer Info -->
+  <div class="bg-white rounded-lg shadow p-6">
+    <h2 class="text-lg font-semibold text-gray-800 mb-4">Customer Information</h2>
+    <dl class="space-y-3">
+      <div>
+        <dt class="text-sm font-medium text-gray-500">Name</dt>
+        <dd class="text-sm text-gray-900">{{ booking.customer_name }}</dd>
+      </div>
+      <div>
+        <dt class="text-sm font-medium text-gray-500">Email</dt>
+        <dd class="text-sm text-gray-900">{{ booking.customer_email }}</dd>
+      </div>
+      <div>
+        <dt class="text-sm font-medium text-gray-500">Phone</dt>
+        <dd class="text-sm text-gray-900">{{ booking.customer_phone or 'N/A' }}</dd>
+      </div>
+    </dl>
+  </div>
+
+  <!-- Booking Info -->
+  <div class="bg-white rounded-lg shadow p-6">
+    <h2 class="text-lg font-semibold text-gray-800 mb-4">Booking Information</h2>
+    <dl class="space-y-3">
+      <div>
+        <dt class="text-sm font-medium text-gray-500">Tour</dt>
+        <dd class="text-sm text-gray-900">{{ booking.tour.title }}</dd>
+      </div>
+      <div>
+        <dt class="text-sm font-medium text-gray-500">Date</dt>
+        <dd class="text-sm text-gray-900">{{ booking.booking_date.strftime('%B %d, %Y') }}</dd>
+      </div>
+      <div>
+        <dt class="text-sm font-medium text-gray-500">Guests</dt>
+        <dd class="text-sm text-gray-900">{{ booking.guest_count }}</dd>
+      </div>
+      <div>
+        <dt class="text-sm font-medium text-gray-500">Total Price</dt>
+        <dd class="text-sm text-gray-900 font-semibold">${{ "%.2f"|format(booking.total_price) }}</dd>
+      </div>
+      <div>
+        <dt class="text-sm font-medium text-gray-500">Created</dt>
+        <dd class="text-sm text-gray-900">{{ booking.created_at.strftime('%b %d, %Y %H:%M') }}</dd>
+      </div>
+    </dl>
+  </div>
+
+  <!-- Status & Actions -->
+  <div class="bg-white rounded-lg shadow p-6">
+    <h2 class="text-lg font-semibold text-gray-800 mb-4">Status</h2>
+
+    <div class="mb-4">
+      <span class="inline-flex px-3 py-1 text-sm font-semibold rounded-full
+        {% if booking.status == 'confirmed' %}bg-green-100 text-green-800
+        {% elif booking.status == 'cancelled' %}bg-red-100 text-red-800
+        {% elif booking.status == 'completed' %}bg-blue-100 text-blue-800
+        {% else %}bg-gray-100 text-gray-800{% endif %}">
+        {{ booking.status|capitalize }}
+      </span>
+    </div>
+
+    <form hx-patch="{{ url_for('admin.booking_status', id=booking.id) }}"
+          hx-swap="outerHTML"
+          hx-target="closest div.bg-white"
+          class="space-y-3">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+
+      <div>
+        <label for="status" class="block text-sm font-medium text-gray-700 mb-1">Update Status</label>
+        <select id="status" name="status"
+                class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-sm">
+          <option value="confirmed" {% if booking.status == 'confirmed' %}selected{% endif %}>Confirmed</option>
+          <option value="cancelled" {% if booking.status == 'cancelled' %}selected{% endif %}>Cancelled</option>
+          <option value="completed" {% if booking.status == 'completed' %}selected{% endif %}>Completed</option>
+        </select>
+      </div>
+
+      <button type="submit"
+              class="w-full px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-md hover:bg-blue-700 transition-colors">
+        Update Status
+      </button>
+    </form>
+  </div>
+</div>
+
+<div class="mt-6">
+  <a href="{{ url_for('admin.bookings') }}" class="text-sm text-blue-600 hover:text-blue-800">&larr; Back to Bookings</a>
+</div>
+{% endblock %}

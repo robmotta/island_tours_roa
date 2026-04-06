@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Island Tours - Discover paradise with our curated island tour experiences">
+    <title>{% block title %}Island Tours{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sand: { 50: '#fefcf3', 100: '#fdf6e3', 200: '#fbecc6', 300: '#f7dca0' },
+                        ocean: { 500: '#0d9488', 600: '#0f766e', 700: '#115e59', 800: '#134e4a' },
+                    }
+                }
+            }
+        }
+    </script>
+    <script src="{{ url_for('static', filename='js/htmx.min.js') }}"></script>
+    <style>
+        .htmx-indicator { opacity: 0; transition: opacity 300ms ease-in; }
+        .htmx-request .htmx-indicator, .htmx-request.htmx-indicator { opacity: 1; }
+    </style>
+    {% block extra_head %}{% endblock %}
+</head>
+<body hx-headers='{"X-CSRFToken": "{{ csrf_token() }}"}' class="h-full flex flex-col bg-sand-50 text-gray-800">
+
+    <!-- Navigation -->
+    <nav class="bg-ocean-700 shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <a href="{{ url_for('public.home') }}" class="flex items-center space-x-2">
+                    <svg class="w-8 h-8 text-emerald-300" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+                    </svg>
+                    <span class="text-xl font-bold text-white tracking-wide">Island Tours</span>
+                </a>
+
+                <!-- Desktop Links -->
+                <div class="hidden md:flex items-center space-x-1">
+                    <a href="{{ url_for('public.home') }}" class="text-emerald-100 hover:bg-ocean-600 hover:text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors">Home</a>
+                    <a href="{{ url_for('public.tours') }}" class="text-emerald-100 hover:bg-ocean-600 hover:text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors">Tours</a>
+                    {% if current_user.is_authenticated %}
+                    <a href="{{ url_for('admin.dashboard') }}" class="ml-4 bg-emerald-500 hover:bg-emerald-400 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors">Admin</a>
+                    {% endif %}
+                </div>
+
+                <!-- Mobile menu button -->
+                <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="md:hidden text-emerald-100 hover:text-white focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-ocean-800 border-t border-ocean-600">
+            <div class="px-4 py-3 space-y-1">
+                <a href="{{ url_for('public.home') }}" class="block text-emerald-100 hover:bg-ocean-600 hover:text-white px-3 py-2 rounded-lg text-sm font-medium">Home</a>
+                <a href="{{ url_for('public.tours') }}" class="block text-emerald-100 hover:bg-ocean-600 hover:text-white px-3 py-2 rounded-lg text-sm font-medium">Tours</a>
+                {% if current_user.is_authenticated %}
+                <a href="{{ url_for('admin.dashboard') }}" class="block bg-emerald-500 hover:bg-emerald-400 text-white px-3 py-2 rounded-lg text-sm font-medium">Admin</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4 space-y-2">
+        {% for category, message in messages %}
+        <div class="rounded-lg px-4 py-3 flex items-center justify-between shadow-sm
+            {% if category == 'error' %}bg-red-50 text-red-800 border border-red-200
+            {% elif category == 'warning' %}bg-amber-50 text-amber-800 border border-amber-200
+            {% elif category == 'success' %}bg-emerald-50 text-emerald-800 border border-emerald-200
+            {% else %}bg-teal-50 text-teal-800 border border-teal-200{% endif %}">
+            <p class="text-sm font-medium">{{ message }}</p>
+            <button onclick="this.parentElement.remove()" class="ml-4 opacity-60 hover:opacity-100 transition-opacity">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+            </button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    {% endwith %}
+
+    <!-- Main Content -->
+    <main class="flex-1">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-ocean-800 text-emerald-100 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-white font-bold text-lg mb-3">Island Tours</h3>
+                    <p class="text-emerald-200 text-sm leading-relaxed">Discover the beauty of paradise with our expertly curated island tour experiences.</p>
+                </div>
+                <div>
+                    <h3 class="text-white font-bold text-lg mb-3">Quick Links</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="{{ url_for('public.home') }}" class="text-emerald-200 hover:text-white transition-colors">Home</a></li>
+                        <li><a href="{{ url_for('public.tours') }}" class="text-emerald-200 hover:text-white transition-colors">Tours</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-white font-bold text-lg mb-3">Contact</h3>
+                    <p class="text-emerald-200 text-sm">info@islandtours.com</p>
+                </div>
+            </div>
+            <div class="border-t border-ocean-600 mt-8 pt-6 text-center text-emerald-300 text-sm">
+                &copy; 2026 Island Tours. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

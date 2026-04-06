@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Booking Confirmed - Island Tours{% endblock %}
+
+{% block content %}
+<section class="py-16 px-4 sm:px-6 lg:px-8 max-w-3xl mx-auto">
+
+    <!-- Success Icon -->
+    <div class="text-center mb-8">
+        <div class="inline-flex items-center justify-center w-20 h-20 bg-emerald-100 rounded-full mb-6">
+            <svg class="w-10 h-10 text-emerald-500" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+            </svg>
+        </div>
+        <h1 class="text-3xl md:text-4xl font-extrabold text-gray-800 mb-3">Booking Confirmed!</h1>
+        <p class="text-lg text-gray-500">Your island adventure is booked. We can't wait to see you!</p>
+    </div>
+
+    <!-- Booking Details Card -->
+    <div class="bg-white rounded-2xl shadow-md border border-gray-100 overflow-hidden">
+        <div class="bg-ocean-700 px-6 py-4">
+            <p class="text-emerald-200 text-sm font-medium">Booking Reference</p>
+            <p class="text-white text-2xl font-bold tracking-wide">#{{ booking.id }}</p>
+        </div>
+
+        <div class="p-6 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                    <p class="text-xs text-gray-400 uppercase tracking-wide font-semibold mb-1">Guest Name</p>
+                    <p class="text-gray-800 font-medium">{{ booking.name }}</p>
+                </div>
+                <div>
+                    <p class="text-xs text-gray-400 uppercase tracking-wide font-semibold mb-1">Tour</p>
+                    <p class="text-gray-800 font-medium">{{ booking.tour.title }}</p>
+                </div>
+                <div>
+                    <p class="text-xs text-gray-400 uppercase tracking-wide font-semibold mb-1">Date</p>
+                    <p class="text-gray-800 font-medium">{{ booking.date.strftime('%B %d, %Y') }}</p>
+                </div>
+                <div>
+                    <p class="text-xs text-gray-400 uppercase tracking-wide font-semibold mb-1">Number of Guests</p>
+                    <p class="text-gray-800 font-medium">{{ booking.guests }}</p>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-100 pt-4 mt-4">
+                <div class="flex items-center justify-between">
+                    <p class="text-sm text-gray-500 font-medium">Total Price</p>
+                    <p class="text-3xl font-extrabold text-ocean-600">${{ "%.2f"|format(booking.total_price) }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="text-center mt-10">
+        <a href="{{ url_for('public.tours') }}"
+           class="inline-block bg-ocean-700 hover:bg-ocean-600 text-white font-semibold px-8 py-3 rounded-full shadow-md hover:shadow-lg transition-all duration-200">
+            Browse More Tours
+        </a>
+    </div>
+
+</section>
+{% endblock %}

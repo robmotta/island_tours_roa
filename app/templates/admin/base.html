@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}Admin - Island Tours{% endblock %}
+
+{% block content %}
+<div class="min-h-[calc(100vh-12rem)] flex">
+
+    <!-- Sidebar -->
+    <aside class="w-64 bg-gray-900 text-gray-300 flex-shrink-0 hidden lg:block">
+        <div class="p-6 border-b border-gray-700">
+            <h2 class="text-white font-bold text-lg tracking-wide">Admin Panel</h2>
+            <p class="text-gray-500 text-xs mt-1">Manage your tours &amp; bookings</p>
+        </div>
+        <nav class="p-4 space-y-1">
+            <a href="{{ url_for('admin.dashboard') }}"
+               class="flex items-center space-x-3 px-4 py-2.5 rounded-lg text-sm font-medium hover:bg-gray-800 hover:text-white transition-colors
+               {% if request.endpoint == 'admin.dashboard' %}bg-gray-800 text-white{% endif %}">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-4 0a1 1 0 01-1-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 01-1 1"/>
+                </svg>
+                <span>Dashboard</span>
+            </a>
+            <a href="{{ url_for('admin.tours') }}"
+               class="flex items-center space-x-3 px-4 py-2.5 rounded-lg text-sm font-medium hover:bg-gray-800 hover:text-white transition-colors
+               {% if 'tours' in request.endpoint %}bg-gray-800 text-white{% endif %}">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                <span>Tours</span>
+            </a>
+            <a href="{{ url_for('admin.bookings') }}"
+               class="flex items-center space-x-3 px-4 py-2.5 rounded-lg text-sm font-medium hover:bg-gray-800 hover:text-white transition-colors
+               {% if 'bookings' in request.endpoint %}bg-gray-800 text-white{% endif %}">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/>
+                </svg>
+                <span>Bookings</span>
+            </a>
+
+            <div class="pt-6 mt-6 border-t border-gray-700">
+                <form action="{{ url_for('admin.logout') }}" method="POST">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit"
+                            class="flex items-center space-x-3 w-full px-4 py-2.5 rounded-lg text-sm font-medium text-red-400 hover:bg-gray-800 hover:text-red-300 transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+                        </svg>
+                        <span>Logout</span>
+                    </button>
+                </form>
+            </div>
+        </nav>
+    </aside>
+
+    <!-- Mobile sidebar toggle -->
+    <div class="lg:hidden bg-gray-900 w-full px-4 py-3 flex items-center justify-between border-b border-gray-700">
+        <span class="text-white font-bold text-sm">Admin Panel</span>
+        <button onclick="document.getElementById('mobile-admin-nav').classList.toggle('hidden')" class="text-gray-400 hover:text-white">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+        </button>
+    </div>
+    <div id="mobile-admin-nav" class="hidden lg:hidden absolute top-28 left-0 right-0 bg-gray-900 z-40 border-b border-gray-700 px-4 py-3 space-y-1">
+        <a href="{{ url_for('admin.dashboard') }}" class="block px-3 py-2 text-gray-300 hover:text-white text-sm rounded-lg hover:bg-gray-800">Dashboard</a>
+        <a href="{{ url_for('admin.tours') }}" class="block px-3 py-2 text-gray-300 hover:text-white text-sm rounded-lg hover:bg-gray-800">Tours</a>
+        <a href="{{ url_for('admin.bookings') }}" class="block px-3 py-2 text-gray-300 hover:text-white text-sm rounded-lg hover:bg-gray-800">Bookings</a>
+        <form action="{{ url_for('admin.logout') }}" method="POST" class="pt-2 border-t border-gray-700 mt-2">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit" class="block w-full text-left px-3 py-2 text-red-400 hover:text-red-300 text-sm rounded-lg hover:bg-gray-800">Logout</button>
+        </form>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="flex-1 bg-gray-100">
+        <div class="p-6 lg:p-8">
+            {% block admin_content %}{% endblock %}
+        </div>
+    </div>
+
+</div>
+{% endblock %}

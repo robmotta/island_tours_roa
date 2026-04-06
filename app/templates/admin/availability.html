@@ -1,0 +1,70 @@
+{% extends "admin/base.html" %}
+
+{% block admin_content %}
+<div class="mb-6">
+  <h1 class="text-2xl font-bold text-gray-800">Manage Availability for {{ tour.title }}</h1>
+</div>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <div class="mb-4 p-3 rounded text-sm
+        {% if category == 'error' %}bg-red-100 text-red-700{% else %}bg-green-100 text-green-700{% endif %}">
+        {{ message }}
+      </div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+<!-- Add / Update Availability -->
+<div class="bg-white rounded-lg shadow p-6 mb-6">
+  <h2 class="text-lg font-semibold text-gray-800 mb-4">Add or Update Date</h2>
+  <form method="POST"
+        hx-post="{{ url_for('admin.tour_availability', id=tour.id) }}"
+        hx-target="#availability-table"
+        hx-swap="innerHTML"
+        class="flex flex-wrap items-end gap-4">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+
+    <div>
+      <label for="date" class="block text-sm font-medium text-gray-700 mb-1">Date</label>
+      <input type="date" id="date" name="date" required
+             class="px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" />
+    </div>
+
+    <div>
+      <label for="capacity" class="block text-sm font-medium text-gray-700 mb-1">Capacity</label>
+      <input type="number" id="capacity" name="capacity" min="1" required
+             class="w-28 px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" />
+    </div>
+
+    <button type="submit"
+            class="px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-md hover:bg-blue-700 transition-colors">
+      Add / Update
+    </button>
+  </form>
+</div>
+
+<!-- Availability Table -->
+<div class="bg-white rounded-lg shadow overflow-hidden">
+  <div class="overflow-x-auto">
+    <table class="min-w-full divide-y divide-gray-200">
+      <thead class="bg-gray-50">
+        <tr>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date</th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Capacity</th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Spots Remaining</th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+        </tr>
+      </thead>
+      <tbody id="availability-table" class="bg-white divide-y divide-gray-200">
+        {% include 'partials/availability_dates.html' %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="mt-6">
+  <a href="{{ url_for('admin.tours') }}" class="text-sm text-blue-600 hover:text-blue-800">&larr; Back to Tours</a>
+</div>
+{% endblock %}
