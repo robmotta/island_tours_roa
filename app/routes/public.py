@@ -1,7 +1,8 @@
+import re
 from datetime import date
-from flask import Blueprint, render_template, request, redirect, url_for, flash, abort
-from app.extensions import db
-from app.models import Tour, TourAvailability
+from flask import Blueprint, render_template, request, redirect, url_for, flash, abort, current_app
+from app.extensions import db, mail
+from app.models import Tour, TourAvailability, ContactMessage
 from app.services.booking_service import create_booking
 from app.services.tour_service import get_filtered_tours, get_categories, get_available_dates
 from app.utils.validators import validate_booking
@@ -70,3 +71,65 @@ def book_tour(slug):
         return render_template('partials/booking_result.html', booking=booking, tour=tour, success=True)
 
     return render_template('public/booking_success.html', booking=booking, tour=tour)
+
+
+@bp.route('/about')
+def about():
+    return render_template('public/about.html')
+
+
+@bp.route('/contact', methods=['GET', 'POST'])
+def contact():
+    if request.method == 'POST':
+        name = request.form.get('name', '').strip()
+        email = request.form.get('email', '').strip()
+        phone = request.form.get('phone', '').strip()
+        subject = request.form.get('subject', '').strip()
+        message = request.form.get('message', '').strip()
+
+        errors = []
+        if not name or len(name) < 2:
+            errors.append('Name is required.')
+        if not email or not re.match(r'^[^@]+@[^@]+\.[^@]+$', email):
+            errors.append('A valid email is required.')
+        if not subject:
+            errors.append('Subject is required.')
+        if not message or len(message) < 10:
+            errors.append('Message must be at least 10 characters.')
+
+        if errors:
+            if request.headers.get('HX-Request'):
+                return render_template('partials/contact_result.html', errors=errors, success=False)
+            for e in errors:
+                flash(e, 'error')
+            return render_template('public/contact.html')
+
+        msg = ContactMessage(
+            name=name, email=email, phone=phone,
+            subject=subject, message=message
+        )
+        db.session.add(msg)
+        db.session.commit()
+
+        # Try to send email notification to admin
+        try:
+            from flask_mail import Message
+            admin_email = current_app.config.get('ADMIN_EMAIL', 'admin@example.com')
+            email_msg = Message(
+                subject=f'New Contact: {subject}',
+                recipients=[admin_email],
+                body=f'New contact form submission:\n\n'
+                     f'Name: {name}\nEmail: {email}\nPhone: {phone}\n'
+                     f'Subject: {subject}\n\nMessage:\n{message}'
+            )
+            mail.send(email_msg)
+        except Exception:
+            pass  # Email sending is best-effort; message is saved to DB regardless
+
+        if request.headers.get('HX-Request'):
+            return render_template('partials/contact_result.html', success=True)
+
+        flash('Thank you! Your message has been sent. We\'ll get back to you soon.', 'success')
+        return redirect(url_for('public.contact'))
+
+    return render_template('public/contact.html')

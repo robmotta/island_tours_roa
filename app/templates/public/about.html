@@ -1,0 +1,176 @@
+{% extends "base.html" %}
+
+{% block title %}About Us - Island Tours{% endblock %}
+
+{% block extra_head %}
+<style>
+    .about-gallery {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr;
+        grid-template-rows: 1fr 1fr;
+        gap: 4px;
+        height: 50vh;
+        min-height: 350px;
+        max-height: 500px;
+    }
+    .about-gallery .gallery-main { grid-row: 1 / 3; }
+    @media (max-width: 768px) {
+        .about-gallery {
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 2fr 1fr 1fr;
+            height: 60vh;
+        }
+        .about-gallery .gallery-main { grid-column: 1 / 3; }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Gallery -->
+<section class="relative">
+    <div class="about-gallery">
+        <div class="gallery-main relative overflow-hidden">
+            <img src="{{ url_for('static', filename='images/sandbar-snorkel.jpg') }}"
+                 alt="Snorkeling adventure"
+                 class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-8 md:p-12">
+                <h1 class="text-4xl md:text-5xl font-extrabold text-white mb-2">About Island Tours</h1>
+                <p class="text-lg text-emerald-200">Sharing the beauty of our waters since 2015</p>
+            </div>
+        </div>
+        <div class="relative overflow-hidden">
+            <img src="{{ url_for('static', filename='images/boat-tour.jpg') }}"
+                 alt="Our tour boat"
+                 class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+        </div>
+        <div class="relative overflow-hidden">
+            <img src="{{ url_for('static', filename='images/shark-encounter.jpg') }}"
+                 alt="Swimming with sharks"
+                 class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+        </div>
+        <div class="relative overflow-hidden">
+            <img src="{{ url_for('static', filename='images/island-mangrove.jpg') }}"
+                 alt="Mangrove channels"
+                 class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+        </div>
+        <div class="relative overflow-hidden hidden md:block">
+            <img src="{{ url_for('static', filename='images/sunset-swim.jpg') }}"
+                 alt="Sunset swimming"
+                 class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+        </div>
+    </div>
+</section>
+
+<!-- Our Story -->
+<section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div>
+                <span class="text-emerald-600 font-semibold text-sm uppercase tracking-widest">Our Story</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mt-3 mb-6">Born From a Love of the Sea</h2>
+                <p class="text-gray-600 leading-relaxed mb-4">
+                    Island Tours was founded by a family of lifelong islanders who grew up diving these reefs, fishing these waters, and exploring every hidden cove and sandbar. What started as sharing favorite spots with visiting friends grew into a passion for introducing travelers to the magic of our island.
+                </p>
+                <p class="text-gray-600 leading-relaxed mb-4">
+                    Today, our small team of certified marine guides and boat captains carries on that same spirit of genuine hospitality. We don't run massive tourist operations — we run personal, small-group experiences where every guest feels like family.
+                </p>
+                <p class="text-gray-600 leading-relaxed">
+                    Every tour is designed to create real connections: with the ocean, with the wildlife, and with the island way of life. We believe the best memories come from authentic experiences, not crowded boat decks.
+                </p>
+            </div>
+            <div class="relative">
+                <img src="{{ url_for('static', filename='images/hero-bay.jpg') }}"
+                     alt="Our beautiful bay"
+                     class="rounded-2xl shadow-xl w-full h-80 object-cover">
+                <div class="absolute -bottom-6 -left-6 bg-ocean-700 text-white rounded-2xl p-6 shadow-lg max-w-xs">
+                    <p class="text-3xl font-bold">10+</p>
+                    <p class="text-emerald-200 text-sm">Years of unforgettable island experiences</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- What Sets Us Apart -->
+<section class="py-20 bg-sand-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-14">
+            <span class="text-emerald-600 font-semibold text-sm uppercase tracking-widest">Why Choose Us</span>
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mt-3">What Sets Us Apart</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-8 text-center">
+                <div class="w-14 h-14 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-5">
+                    <svg class="w-7 h-7 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-bold text-gray-800 mb-3">Small Groups</h3>
+                <p class="text-gray-600 leading-relaxed">Maximum 12 guests per tour ensures personalized attention and an intimate experience with nature.</p>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-8 text-center">
+                <div class="w-14 h-14 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-5">
+                    <svg class="w-7 h-7 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-bold text-gray-800 mb-3">Safety First</h3>
+                <p class="text-gray-600 leading-relaxed">All guides are certified, all equipment is inspected daily, and we maintain the highest safety standards in the industry.</p>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-8 text-center">
+                <div class="w-14 h-14 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-5">
+                    <svg class="w-7 h-7 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-bold text-gray-800 mb-3">Eco-Conscious</h3>
+                <p class="text-gray-600 leading-relaxed">We practice responsible tourism — reef-safe sunscreen only, no touching marine life, and a portion of proceeds funds local conservation.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Bar -->
+<section class="bg-ocean-700 py-12">
+    <div class="max-w-5xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+        <div>
+            <p class="text-4xl font-bold text-white">5,000+</p>
+            <p class="text-emerald-200 text-sm mt-1">Happy Guests</p>
+        </div>
+        <div>
+            <p class="text-4xl font-bold text-white">6</p>
+            <p class="text-emerald-200 text-sm mt-1">Unique Tours</p>
+        </div>
+        <div>
+            <p class="text-4xl font-bold text-white">10+</p>
+            <p class="text-emerald-200 text-sm mt-1">Years Experience</p>
+        </div>
+        <div>
+            <p class="text-4xl font-bold text-white">4.9</p>
+            <p class="text-emerald-200 text-sm mt-1">Average Rating</p>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="py-16 bg-sand-50">
+    <div class="max-w-4xl mx-auto text-center px-4">
+        <h2 class="text-3xl font-bold text-gray-800 mb-4">Ready to Explore?</h2>
+        <p class="text-gray-500 text-lg mb-8">Join us for an unforgettable island adventure. Book your tour today.</p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="{{ url_for('public.tours') }}"
+               class="inline-block bg-emerald-500 hover:bg-emerald-400 text-white font-bold px-8 py-3.5 rounded-full shadow-lg transition-all">
+                Browse Tours
+            </a>
+            <a href="{{ url_for('public.contact') }}"
+               class="inline-block border-2 border-ocean-600 text-ocean-600 hover:bg-ocean-600 hover:text-white font-bold px-8 py-3.5 rounded-full transition-all">
+                Get in Touch
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

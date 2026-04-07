@@ -1,0 +1,56 @@
+{% extends "admin/base.html" %}
+
+{% block admin_content %}
+<div class="mb-6">
+    <a href="{{ url_for('admin.messages') }}" class="text-sm text-blue-600 hover:text-blue-800">&larr; Back to Messages</a>
+</div>
+
+<div class="bg-white rounded-lg shadow p-6 max-w-3xl">
+    <div class="flex items-start justify-between mb-6">
+        <div>
+            <h1 class="text-xl font-bold text-gray-800">{{ message.subject }}</h1>
+            <p class="text-sm text-gray-500 mt-1">Received {{ message.created_at.strftime('%B %d, %Y at %I:%M %p') }}</p>
+        </div>
+        <button hx-delete="{{ url_for('admin.message_delete', id=message.id) }}"
+                hx-confirm="Delete this message?"
+                hx-target="body"
+                class="text-red-600 hover:text-red-800 text-sm font-medium">
+            Delete
+        </button>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8 bg-gray-50 rounded-lg p-4">
+        <div>
+            <p class="text-xs text-gray-400 uppercase font-semibold mb-1">From</p>
+            <p class="text-sm font-medium text-gray-800">{{ message.name }}</p>
+        </div>
+        <div>
+            <p class="text-xs text-gray-400 uppercase font-semibold mb-1">Email</p>
+            <a href="mailto:{{ message.email }}" class="text-sm text-blue-600 hover:text-blue-800">{{ message.email }}</a>
+        </div>
+        <div>
+            <p class="text-xs text-gray-400 uppercase font-semibold mb-1">Phone</p>
+            {% if message.phone %}
+            <a href="tel:{{ message.phone }}" class="text-sm text-blue-600 hover:text-blue-800">{{ message.phone }}</a>
+            {% else %}
+            <p class="text-sm text-gray-400">Not provided</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <div>
+        <p class="text-xs text-gray-400 uppercase font-semibold mb-3">Message</p>
+        <div class="text-gray-700 leading-relaxed whitespace-pre-wrap bg-gray-50 rounded-lg p-4">{{ message.message }}</div>
+    </div>
+
+    <div class="mt-6 pt-6 border-t border-gray-200">
+        <a href="mailto:{{ message.email }}?subject=Re: {{ message.subject }}"
+           class="inline-flex items-center gap-2 bg-ocean-700 hover:bg-ocean-600 text-white font-medium py-2 px-5 rounded-lg text-sm transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10l9 6 9-6M3 10l9-6 9 6M3 10v8a2 2 0 002 2h14a2 2 0 002-2v-8"/>
+            </svg>
+            Reply via Email
+        </a>
+    </div>
+</div>
+{% endblock %}

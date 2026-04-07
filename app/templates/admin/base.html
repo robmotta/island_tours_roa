@@ -36,6 +36,14 @@
                 </svg>
                 <span>Bookings</span>
             </a>
+            <a href="{{ url_for('admin.messages') }}"
+               class="flex items-center space-x-3 px-4 py-2.5 rounded-lg text-sm font-medium hover:bg-gray-800 hover:text-white transition-colors
+               {% if 'messages' in request.endpoint %}bg-gray-800 text-white{% endif %}">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                </svg>
+                <span>Messages</span>
+            </a>
 
             <div class="pt-6 mt-6 border-t border-gray-700">
                 <form action="{{ url_for('admin.logout') }}" method="POST">

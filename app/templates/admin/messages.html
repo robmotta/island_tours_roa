@@ -1,0 +1,52 @@
+{% extends "admin/base.html" %}
+
+{% block admin_content %}
+<h1 class="text-2xl font-bold text-gray-800 mb-6">Contact Messages</h1>
+
+<div class="bg-white rounded-lg shadow overflow-hidden">
+  <div class="overflow-x-auto">
+    <table class="min-w-full divide-y divide-gray-200">
+      <thead class="bg-gray-50">
+        <tr>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">From</th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Subject</th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date</th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+        </tr>
+      </thead>
+      <tbody class="bg-white divide-y divide-gray-200">
+        {% for msg in messages %}
+        <tr class="hover:bg-gray-50 {{ 'font-semibold' if not msg.is_read else '' }}">
+          <td class="px-6 py-4 whitespace-nowrap">
+            {% if not msg.is_read %}
+            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">New</span>
+            {% else %}
+            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-500">Read</span>
+            {% endif %}
+          </td>
+          <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+            {{ msg.name }}<br>
+            <span class="text-gray-500 font-normal text-xs">{{ msg.email }}</span>
+          </td>
+          <td class="px-6 py-4 text-sm text-gray-700 max-w-xs truncate">{{ msg.subject }}</td>
+          <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ msg.created_at.strftime('%b %d, %Y %I:%M %p') }}</td>
+          <td class="px-6 py-4 whitespace-nowrap text-sm space-x-2">
+            <a href="{{ url_for('admin.message_detail', id=msg.id) }}" class="text-indigo-600 hover:text-indigo-800 font-medium">View</a>
+            <button hx-delete="{{ url_for('admin.message_delete', id=msg.id) }}"
+                    hx-target="closest tr"
+                    hx-swap="outerHTML"
+                    hx-confirm="Delete this message?"
+                    class="text-red-600 hover:text-red-800 font-medium">Delete</button>
+          </td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="5" class="px-6 py-8 text-center text-sm text-gray-500">No messages yet.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

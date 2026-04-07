@@ -3,7 +3,7 @@ from flask import Blueprint, render_template, request, redirect, url_for, flash,
 from flask_login import login_user, logout_user, login_required, current_user
 from sqlalchemy import func
 from app.extensions import db
-from app.models import Admin, Tour, TourAvailability, Booking
+from app.models import Admin, Tour, TourAvailability, Booking, ContactMessage
 from app.utils.validators import validate_tour
 from app.utils.helpers import slugify
 import os
@@ -275,3 +275,31 @@ def booking_status(id):
         return render_template('partials/admin_booking_row.html', booking=booking)
 
     return redirect(url_for('admin.bookings'))
+
+
+@bp.route('/messages')
+@login_required
+def messages():
+    all_messages = ContactMessage.query.order_by(ContactMessage.created_at.desc()).all()
+    return render_template('admin/messages.html', messages=all_messages)
+
+
+@bp.route('/messages/<int:id>')
+@login_required
+def message_detail(id):
+    msg = db.session.get(ContactMessage, id) or abort(404)
+    if not msg.is_read:
+        msg.is_read = True
+        db.session.commit()
+    return render_template('admin/message_detail.html', message=msg)
+
+
+@bp.route('/messages/<int:id>', methods=['DELETE'])
+@login_required
+def message_delete(id):
+    msg = db.session.get(ContactMessage, id) or abort(404)
+    db.session.delete(msg)
+    db.session.commit()
+    if request.headers.get('HX-Request'):
+        return ''
+    return redirect(url_for('admin.messages'))

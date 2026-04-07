@@ -12,11 +12,12 @@ def create_app():
     os.makedirs(app.instance_path, exist_ok=True)
     os.makedirs(app.config['UPLOAD_FOLDER'], exist_ok=True)
 
-    from app.extensions import db, login_manager, csrf, migrate
+    from app.extensions import db, login_manager, csrf, migrate, mail
     db.init_app(app)
     login_manager.init_app(app)
     csrf.init_app(app)
     migrate.init_app(app, db)
+    mail.init_app(app)
 
     from app.models import Admin
 
